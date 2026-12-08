@@ -1,11 +1,36 @@
-# NeuroStack-XAI: Reproducible Experimental Pipeline for Multi-Class Epileptic Seizure Classification
+# NeuroStack-XAI: An Explainable Stacking Ensemble for Four-Class EEG Seizure Classification Using the BEED Dataset
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.3%2B-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![XGBoost](https://img.shields.io/badge/XGBoost-2.0%2B-189FDD)](https://xgboost.readthedocs.io/)
 [![SHAP](https://img.shields.io/badge/XAI-Shapley%20Values-2a78d6)](https://shap.readthedocs.io/)
+[![Venue](https://img.shields.io/badge/IEEE%20WIECON--ECE-2026-00629B)](https://github.com/afiarodoshe/neurostack-xai-beed)
 
-This repository provides the complete codebase, configuration, and pre-computed evaluation outputs to reproduce all experiments, statistical tests, publication figures, and LaTeX tables for **NeuroStack-XAI** on the **Bangalore EEG Epilepsy Dataset (`BEED_Data.csv`)**.
+Official repository containing the reproducible codebase, configuration, pre-computed evaluation outputs, publication figures, and LaTeX tables for **NeuroStack-XAI** on the **Bangalore EEG Epilepsy Dataset (`BEED_Data.csv`)**.
+
+> **Academic Use & Citation Requirement:** This code and experimental benchmark accompany our peer-reviewed paper presented at the **2026 IEEE International Women in Engineering (WIE) Conference on Electrical and Computer Engineering (WIECON-ECE)** *(IEEE Xplore indexing forthcoming)*. If you use this repository, code, or experimental results in your research, **you must cite our paper** using the citation below.
+
+---
+
+## Citation
+
+### BibTeX
+```bibtex
+@inproceedings{muntakim2026neurostack,
+  author    = {Muntakim, Afia and Das, Saurav Chandra and Islam, Muhammad Usama and Alif, Abidul Islam and Hossain, Mohammad Mobarak},
+  title     = {{NeuroStack-XAI}: An Explainable Stacking Ensemble for Four-Class {EEG} Seizure Classification Using the {BEED} Dataset},
+  booktitle = {Proceedings of the 2026 IEEE International Women in Engineering (WIE) Conference on Electrical and Computer Engineering (WIECON-ECE)},
+  year      = {2026},
+  address   = {Dhaka, Bangladesh},
+  month     = oct,
+  isbn      = {979-8-3195-1444-8},
+  publisher = {IEEE},
+  note      = {Forthcoming in IEEE Xplore}
+}
+```
+
+### IEEE Style
+> A. Muntakim, S. C. Das, M. U. Islam, A. I. Alif, and M. M. Hossain, "NeuroStack-XAI: An Explainable Stacking Ensemble for Four-Class EEG Seizure Classification Using the BEED Dataset," in *Proc. 2026 IEEE Int. Women in Engineering (WIE) Conf. on Electrical and Computer Engineering (WIECON-ECE)*, Dhaka, Bangladesh, Oct. 23–24, 2026, ISBN: 979-8-3195-1444-8 *(forthcoming in IEEE Xplore)*.
 
 ---
 
@@ -31,6 +56,7 @@ neurostack-xai-beed/
 │   ├── reviewer2_results_deletion.json # Top-k vs. random channel deletion fidelity metrics
 │   ├── figures/                        # Publication figures (.pdf and 300-DPI .png)
 │   └── latex/                          # Formatted LaTeX table rows (.tex)
+├── CITATION.cff                        # GitHub citation metadata file
 ├── requirements.txt                    # Required Python libraries
 └── README.md
 ```
@@ -59,7 +85,7 @@ pip install jupyter
 ---
 
 ### Step 2: Place the Dataset (`BEED_Data.csv`)
-Download the **Bangalore EEG Epilepsy Dataset (`BEED_Data.csv`)** from the UCI Machine Learning Repository and place it in either:
+Download the **Bangalore EEG Epilepsy Dataset (`BEED_Data.csv`)** from the UCI Machine Learning Repository (`DOI: 10.24432/C5K33B`) and place it in either:
 * The repository root: `./BEED_Data.csv`, **or**
 * A data subfolder: `./data/BEED_Data.csv`
 
@@ -132,7 +158,7 @@ Each numbered section in `notebooks/NeuroStack_XAI_revision.ipynb` maps directly
 | **3. Nested & Blocked CV** | Leak-free nested repeated stratified 5-fold CV ($3 \times 5$) and contiguous file-order blocked 5-fold CV + Wilcoxon signed-rank tests. | `results/latex/table_nested_cv.tex` |
 | **4. Full-Ensemble XAI** | Interventional permutation Shapley values (`10` antithetic permutations, `50` background samples) vs. Extra Trees TreeSHAP + top-$k$ channel deletion test ($k \in \{1, 2, 4\}$). | `results/figures/fig_shap_full_ensemble_vs_extratrees.{pdf,png}`<br>`results/latex/table_shap_two_columns.tex` |
 | **5. Calibration** | 15-bin Expected Calibration Error (ECE), multiclass Brier score, log-loss, simplex check, and reliability diagrams. | `results/figures/fig_reliability_diagrams.{pdf,png}`<br>`results/latex/table_calibration.tex` |
-| **6. Artifact Robustness** | Monte Carlo stress-tests under AWGN ($\text{SNR} \in [\infty, 0]\text{ dB}$), gain mismatch ($g \le 0.5$), DC drift ($s \le 1.0$), spikes ($p \le 0.10$), and channel dropout ($k \le 6$). | Stored in `results/reviewer1_results.json` (`artifact_robustness`) |
+| **6. Artifact Robustness** | Monte Carlo stress-tests under AWGN ($\text{SNR} \in [\infty, 0]\text{ dB}$), gain mismatch ($g \le 0.5$), DC drift ($s \le 1.0$), spikes ($p \le 0.10$), and channel dropout ($k \le 6$). | `results/figures/fig_artifact_robustness.{pdf,png}`<br>`results/latex/table_robustness_moderate.tex` |
 | **7. Literature Comparison** | Reimplementation of Subspace 1-NN ($30$ learners, $8/16$ features) and Fine Gaussian SVM ($\gamma = 1.0$) across random 70/15/15, contiguous 70/15/15, and blocked 5-fold CV. | `results/latex/table_comparison_reimplemented.tex`<br>`results/latex/table_comparison_literature.tex` |
 | **8. Channel Grouping** | Maps top-5 global and top-3 per-class Shapley features to empirical `(j - 1) mod 4` correlation groups. | Stored in `results/reviewer1_results.json` (`channel_groups`) |
 | **9. Export & Packaging** | Exports all JSON summaries, optionally runs `fill_numbers.py` if `FILL_PAPER = True`, and bundles `results/`. | `results/reviewer1_results.json`, `results/reviewer2_results.json`, `results/reviewer2_results_deletion.json`, `beed_revision_results.zip` |
@@ -144,9 +170,3 @@ Each numbered section in `notebooks/NeuroStack_XAI_revision.ipynb` maps directly
 * **Required Libraries (`xgboost` & `shap`):** If `xgboost` is missing, the code falls back to `HistGradientBoostingClassifier` and prints a warning. Verify that both `"xgboost"` and `"shap"` show installed version strings (not `"NOT INSTALLED"`) in `results/environment.json`.
 * **Strict Leakage Prevention:** In both the held-out evaluation (Section 2) and every outer fold of Nested CV (Section 3), the 5-fold out-of-fold probability matrix used to train the Level-1 Logistic Regression meta-learner is computed exclusively within the training partition.
 * **Optional LaTeX Manuscript Macro Population:** In Section 9, `FILL_PAPER` defaults to `False`. If you have the companion manuscript template archive (`reviewer2_regenerate.zip`), set `FILL_PAPER = True` to populate inline numerical macros into `results/main.tex`.
-
----
-
-## License & Citation
-
-This repository is provided for academic and research reproducibility. If you use this code or experimental benchmark in your work, please cite the accompanying **NeuroStack-XAI** manuscript and the UCI Bangalore EEG Epilepsy Dataset (`BEED`).
