@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+title: "NeuroStack-XAI: An Explainable Stacking Ensemble for Four-Class EEG Seizure Classification Using the BEED Dataset"
+message: "If you use this code, experimental pipeline, or benchmark results in your research, please cite our paper below."
+type: software
+repository-code: "https://github.com/afiarodoshe/neurostack-xai-beed"
+authors:
+  - family-names: "Muntakim"
+    given-names: "Afia"
+    affiliation: "Computer Science and Engineering, Islamic University of Technology, Gazipur, Dhaka, Bangladesh"
+    email: "afiamuntakim@iut-dhaka.edu"
+  - family-names: "Das"
+    given-names: "Saurav Chandra"
+    affiliation: "IoT and Robotics Engineering, University of Frontier Technology, Bangladesh, Gazipur, Dhaka, Bangladesh"
+    email: "saurav0001@uftb.ac.bd"
+  - family-names: "Alif"
+    given-names: "Abidul Islam"
+    affiliation: "IoT and Robotics Engineering, University of Frontier Technology, Bangladesh, Gazipur, Dhaka, Bangladesh"
+    email: "khanalif879@gmail.com"
+  - family-names: "Islam"
+    given-names: "Muhammad Usama"
+    affiliation: "Management Information Systems, Metro State University in Minneapolis, Minnesota, United States of America"
+    email: "muhammadusama.islam@metrostate.edu"
+  - family-names: "Hossain"
+    given-names: "Mohammad Mobarak"
+    affiliation: "Software Engineering, Daffodil International University, Dhaka, Bangladesh"
+    email: "mobarak.swe@diu.edu.bd"
+keywords:
+  - "EEG"
+  - "seizure classification"
+  - "BEED"
+  - "stacking ensemble"
+  - "SHAP"
+  - "explainable AI"
+preferred-citation:
+  type: conference-paper
+  title: "NeuroStack-XAI: An Explainable Stacking Ensemble for Four-Class EEG Seizure Classification Using the BEED Dataset"
+  authors:
+    - family-names: "Muntakim"
+      given-names: "Afia"
+    - family-names: "Das"
+      given-names: "Saurav Chandra"
+    - family-names: "Alif"
+      given-names: "Abidul Islam"
+    - family-names: "Islam"
+      given-names: "Muhammad Usama"
+    - family-names: "Hossain"
+      given-names: "Mohammad Mobarak"
+  collection-title: "2026 IEEE International Women in Engineering (WIE) Conference on Electrical and Computer Engineering (WIECON-ECE)"
+  year: 2026
+  isbn: "979-8-3195-1444-8"
+  publisher:
+    name: "IEEE"
+  conference:
+    name: "2026 IEEE International Women in Engineering (WIE) Conference on Electrical and Computer Engineering (WIECON-ECE)"
+    city: "Dhaka"
+    country: "BD"
+    date-start: 2026-10-23
+    date-end: 2026-10-24
+  notes: "Presented at IEEE WIECON-ECE 2026; IEEE Xplore indexing forthcoming."
